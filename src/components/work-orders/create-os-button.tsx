@@ -31,7 +31,7 @@ import {
 } from "@/components/ui/select";
 import { createWorkOrderAction } from "@/app/actions/work-orders";
 
-export function CreateOsButton() {
+export function CreateOsButton({ machines = [] }: { machines?: any[] }) {
   const [open, setOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
@@ -46,6 +46,11 @@ export function CreateOsButton() {
   });
 
   const onSubmit = (data: any) => {
+    if (!data.machine_id) {
+      alert("Por favor, selecione uma máquina válida.");
+      return;
+    }
+
     startTransition(async () => {
       const { error } = await createWorkOrderAction(data);
       if (!error) {
@@ -99,13 +104,23 @@ export function CreateOsButton() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>ID da Máquina</FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="Ex: UUID da máquina..."
-                        {...field}
-                        required
-                      />
-                    </FormControl>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Selecione a máquina..." />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {machines.map((machine) => (
+                          <SelectItem key={machine.id} value={machine.id}>
+                            {machine.asset_tag ? `${machine.asset_tag} - ` : ""}{machine.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}

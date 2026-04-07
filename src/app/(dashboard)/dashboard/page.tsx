@@ -32,6 +32,17 @@ export default async function DashboardPage() {
     .select("id", { count: "exact", head: true })
     .eq("status", "stopped");
 
+  // Buscar Todas as Máquinas para o seletor
+  const { data: allMachines, error: machinesError } = await supabase
+    .from("machines")
+    .select("id, name, asset_tag")
+    .order("name", { ascending: true });
+
+  console.log("=== DEBUG MACHINES ===");
+  console.log("Error:", machinesError);
+  console.log("Data:", allMachines);
+  console.log("======================");
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0">
@@ -39,7 +50,7 @@ export default async function DashboardPage() {
           <h1 className="text-3xl font-bold tracking-tight text-foreground">Painel Geral</h1>
           <p className="text-muted-foreground mt-1">Bem-vindo(a) de volta! Aqui está o resumo do seu turno.</p>
         </div>
-        <CreateOsButton />
+        <CreateOsButton machines={allMachines || []} />
       </div>
 
       <div className="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
