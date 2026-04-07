@@ -1,1 +1,601 @@
-{"types":"export type Json =\n  | string\n  | number\n  | boolean\n  | null\n  | { [key: string]: Json | undefined }\n  | Json[]\n\nexport type Database = {\n  // Allows to automatically instantiate createClient with right options\n  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)\n  __InternalSupabase: {\n    PostgrestVersion: \"14.5\"\n  }\n  public: {\n    Tables: {\n      departments: {\n        Row: {\n          created_at: string\n          id: string\n          name: string\n        }\n        Insert: {\n          created_at?: string\n          id?: string\n          name: string\n        }\n        Update: {\n          created_at?: string\n          id?: string\n          name?: string\n        }\n        Relationships: []\n      }\n      machines: {\n        Row: {\n          created_at: string\n          department_id: string | null\n          id: string\n          manual_pdf_url: string | null\n          name: string\n          photo_url: string | null\n          status: Database[\"public\"][\"Enums\"][\"operational_status\"]\n        }\n        Insert: {\n          created_at?: string\n          department_id?: string | null\n          id?: string\n          manual_pdf_url?: string | null\n          name: string\n          photo_url?: string | null\n          status?: Database[\"public\"][\"Enums\"][\"operational_status\"]\n        }\n        Update: {\n          created_at?: string\n          department_id?: string | null\n          id?: string\n          manual_pdf_url?: string | null\n          name?: string\n          photo_url?: string | null\n          status?: Database[\"public\"][\"Enums\"][\"operational_status\"]\n        }\n        Relationships: [\n          {\n            foreignKeyName: \"machines_department_id_fkey\"\n            columns: [\"department_id\"]\n            isOneToOne: false\n            referencedRelation: \"departments\"\n            referencedColumns: [\"id\"]\n          },\n        ]\n      }\n      profiles: {\n        Row: {\n          avatar_url: string | null\n          created_at: string\n          deleted_at: string | null\n          department_id: string | null\n          email: string | null\n          full_name: string\n          id: string\n          phone: string | null\n          registration_number: string | null\n          role: Database[\"public\"][\"Enums\"][\"user_role\"]\n          shift_id: string | null\n          updated_at: string\n        }\n        Insert: {\n          avatar_url?: string | null\n          created_at?: string\n          deleted_at?: string | null\n          department_id?: string | null\n          email?: string | null\n          full_name: string\n          id: string\n          phone?: string | null\n          registration_number?: string | null\n          role?: Database[\"public\"][\"Enums\"][\"user_role\"]\n          shift_id?: string | null\n          updated_at?: string\n        }\n        Update: {\n          avatar_url?: string | null\n          created_at?: string\n          deleted_at?: string | null\n          department_id?: string | null\n          email?: string | null\n          full_name?: string\n          id?: string\n          phone?: string | null\n          registration_number?: string | null\n          role?: Database[\"public\"][\"Enums\"][\"user_role\"]\n          shift_id?: string | null\n          updated_at?: string\n        }\n        Relationships: [\n          {\n            foreignKeyName: \"profiles_department_id_fkey\"\n            columns: [\"department_id\"]\n            isOneToOne: false\n            referencedRelation: \"departments\"\n            referencedColumns: [\"id\"]\n          },\n          {\n            foreignKeyName: \"profiles_shift_id_fkey\"\n            columns: [\"shift_id\"]\n            isOneToOne: false\n            referencedRelation: \"shifts\"\n            referencedColumns: [\"id\"]\n          },\n        ]\n      }\n      shifts: {\n        Row: {\n          created_at: string\n          crosses_midnight: boolean | null\n          end_time: string\n          id: string\n          name: string\n          start_time: string\n        }\n        Insert: {\n          created_at?: string\n          crosses_midnight?: boolean | null\n          end_time: string\n          id?: string\n          name: string\n          start_time: string\n        }\n        Update: {\n          created_at?: string\n          crosses_midnight?: boolean | null\n          end_time?: string\n          id?: string\n          name?: string\n          start_time?: string\n        }\n        Relationships: []\n      }\n      subcomponents: {\n        Row: {\n          created_at: string\n          id: string\n          machine_id: string | null\n          name: string\n          photo_url: string | null\n        }\n        Insert: {\n          created_at?: string\n          id?: string\n          machine_id?: string | null\n          name: string\n          photo_url?: string | null\n        }\n        Update: {\n          created_at?: string\n          id?: string\n          machine_id?: string | null\n          name?: string\n          photo_url?: string | null\n        }\n        Relationships: [\n          {\n            foreignKeyName: \"subcomponents_machine_id_fkey\"\n            columns: [\"machine_id\"]\n            isOneToOne: false\n            referencedRelation: \"machines\"\n            referencedColumns: [\"id\"]\n          },\n        ]\n      }\n      work_order_events: {\n        Row: {\n          id: string\n          justification: string | null\n          new_status: Database[\"public\"][\"Enums\"][\"wo_status\"]\n          previous_status: Database[\"public\"][\"Enums\"][\"wo_status\"] | null\n          technician_id: string | null\n          timestamp: string\n          work_order_id: string | null\n        }\n        Insert: {\n          id?: string\n          justification?: string | null\n          new_status: Database[\"public\"][\"Enums\"][\"wo_status\"]\n          previous_status?: Database[\"public\"][\"Enums\"][\"wo_status\"] | null\n          technician_id?: string | null\n          timestamp?: string\n          work_order_id?: string | null\n        }\n        Update: {\n          id?: string\n          justification?: string | null\n          new_status?: Database[\"public\"][\"Enums\"][\"wo_status\"]\n          previous_status?: Database[\"public\"][\"Enums\"][\"wo_status\"] | null\n          technician_id?: string | null\n          timestamp?: string\n          work_order_id?: string | null\n        }\n        Relationships: [\n          {\n            foreignKeyName: \"work_order_events_technician_id_fkey\"\n            columns: [\"technician_id\"]\n            isOneToOne: false\n            referencedRelation: \"profiles\"\n            referencedColumns: [\"id\"]\n          },\n          {\n            foreignKeyName: \"work_order_events_work_order_id_fkey\"\n            columns: [\"work_order_id\"]\n            isOneToOne: false\n            referencedRelation: \"work_orders\"\n            referencedColumns: [\"id\"]\n          },\n        ]\n      }\n      work_order_technicians: {\n        Row: {\n          assigned_at: string\n          technician_id: string\n          work_order_id: string\n        }\n        Insert: {\n          assigned_at?: string\n          technician_id: string\n          work_order_id: string\n        }\n        Update: {\n          assigned_at?: string\n          technician_id?: string\n          work_order_id?: string\n        }\n        Relationships: [\n          {\n            foreignKeyName: \"work_order_technicians_technician_id_fkey\"\n            columns: [\"technician_id\"]\n            isOneToOne: false\n            referencedRelation: \"profiles\"\n            referencedColumns: [\"id\"]\n          },\n          {\n            foreignKeyName: \"work_order_technicians_work_order_id_fkey\"\n            columns: [\"work_order_id\"]\n            isOneToOne: false\n            referencedRelation: \"work_orders\"\n            referencedColumns: [\"id\"]\n          },\n        ]\n      }\n      work_orders: {\n        Row: {\n          created_at: string\n          description: string | null\n          execution_date: string | null\n          id: string\n          machine_id: string | null\n          requester_id: string | null\n          status: Database[\"public\"][\"Enums\"][\"wo_status\"]\n          title: string\n          type: Database[\"public\"][\"Enums\"][\"wo_type\"]\n        }\n        Insert: {\n          created_at?: string\n          description?: string | null\n          execution_date?: string | null\n          id?: string\n          machine_id?: string | null\n          requester_id?: string | null\n          status?: Database[\"public\"][\"Enums\"][\"wo_status\"]\n          title: string\n          type: Database[\"public\"][\"Enums\"][\"wo_type\"]\n        }\n        Update: {\n          created_at?: string\n          description?: string | null\n          execution_date?: string | null\n          id?: string\n          machine_id?: string | null\n          requester_id?: string | null\n          status?: Database[\"public\"][\"Enums\"][\"wo_status\"]\n          title?: string\n          type?: Database[\"public\"][\"Enums\"][\"wo_type\"]\n        }\n        Relationships: [\n          {\n            foreignKeyName: \"work_orders_machine_id_fkey\"\n            columns: [\"machine_id\"]\n            isOneToOne: false\n            referencedRelation: \"machines\"\n            referencedColumns: [\"id\"]\n          },\n          {\n            foreignKeyName: \"work_orders_requester_id_fkey\"\n            columns: [\"requester_id\"]\n            isOneToOne: false\n            referencedRelation: \"profiles\"\n            referencedColumns: [\"id\"]\n          },\n        ]\n      }\n    }\n    Views: {\n      [_ in never]: never\n    }\n    Functions: {\n      get_my_role: {\n        Args: never\n        Returns: Database[\"public\"][\"Enums\"][\"user_role\"]\n      }\n    }\n    Enums: {\n      operational_status: \"operational\" | \"maintenance\" | \"stopped\"\n      user_role: \"requester\" | \"technician\" | \"leader\" | \"admin\"\n      wo_status:\n        | \"open\"\n        | \"in_progress\"\n        | \"paused\"\n        | \"waiting_approval\"\n        | \"closed\"\n      wo_type:\n        | \"improvement\"\n        | \"preventive\"\n        | \"predictive\"\n        | \"corrective\"\n        | \"setup\"\n    }\n    CompositeTypes: {\n      [_ in never]: never\n    }\n  }\n}\n\ntype DatabaseWithoutInternals = Omit<Database, \"__InternalSupabase\">\n\ntype DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, \"public\">]\n\nexport type Tables<\n  DefaultSchemaTableNameOrOptions extends\n    | keyof (DefaultSchema[\"Tables\"] & DefaultSchema[\"Views\"])\n    | { schema: keyof DatabaseWithoutInternals },\n  TableName extends DefaultSchemaTableNameOrOptions extends {\n    schema: keyof DatabaseWithoutInternals\n  }\n    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions[\"schema\"]][\"Tables\"] &\n        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions[\"schema\"]][\"Views\"])\n    : never = never,\n> = DefaultSchemaTableNameOrOptions extends {\n  schema: keyof DatabaseWithoutInternals\n}\n  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions[\"schema\"]][\"Tables\"] &\n      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions[\"schema\"]][\"Views\"])[TableName] extends {\n      Row: infer R\n    }\n    ? R\n    : never\n  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema[\"Tables\"] &\n        DefaultSchema[\"Views\"])\n    ? (DefaultSchema[\"Tables\"] &\n        DefaultSchema[\"Views\"])[DefaultSchemaTableNameOrOptions] extends {\n        Row: infer R\n      }\n      ? R\n      : never\n    : never\n\nexport type TablesInsert<\n  DefaultSchemaTableNameOrOptions extends\n    | keyof DefaultSchema[\"Tables\"]\n    | { schema: keyof DatabaseWithoutInternals },\n  TableName extends DefaultSchemaTableNameOrOptions extends {\n    schema: keyof DatabaseWithoutInternals\n  }\n    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions[\"schema\"]][\"Tables\"]\n    : never = never,\n> = DefaultSchemaTableNameOrOptions extends {\n  schema: keyof DatabaseWithoutInternals\n}\n  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions[\"schema\"]][\"Tables\"][TableName] extends {\n      Insert: infer I\n    }\n    ? I\n    : never\n  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema[\"Tables\"]\n    ? DefaultSchema[\"Tables\"][DefaultSchemaTableNameOrOptions] extends {\n        Insert: infer I\n      }\n      ? I\n      : never\n    : never\n\nexport type TablesUpdate<\n  DefaultSchemaTableNameOrOptions extends\n    | keyof DefaultSchema[\"Tables\"]\n    | { schema: keyof DatabaseWithoutInternals },\n  TableName extends DefaultSchemaTableNameOrOptions extends {\n    schema: keyof DatabaseWithoutInternals\n  }\n    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions[\"schema\"]][\"Tables\"]\n    : never = never,\n> = DefaultSchemaTableNameOrOptions extends {\n  schema: keyof DatabaseWithoutInternals\n}\n  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions[\"schema\"]][\"Tables\"][TableName] extends {\n      Update: infer U\n    }\n    ? U\n    : never\n  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema[\"Tables\"]\n    ? DefaultSchema[\"Tables\"][DefaultSchemaTableNameOrOptions] extends {\n        Update: infer U\n      }\n      ? U\n      : never\n    : never\n\nexport type Enums<\n  DefaultSchemaEnumNameOrOptions extends\n    | keyof DefaultSchema[\"Enums\"]\n    | { schema: keyof DatabaseWithoutInternals },\n  EnumName extends DefaultSchemaEnumNameOrOptions extends {\n    schema: keyof DatabaseWithoutInternals\n  }\n    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions[\"schema\"]][\"Enums\"]\n    : never = never,\n> = DefaultSchemaEnumNameOrOptions extends {\n  schema: keyof DatabaseWithoutInternals\n}\n  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions[\"schema\"]][\"Enums\"][EnumName]\n  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema[\"Enums\"]\n    ? DefaultSchema[\"Enums\"][DefaultSchemaEnumNameOrOptions]\n    : never\n\nexport type CompositeTypes<\n  PublicCompositeTypeNameOrOptions extends\n    | keyof DefaultSchema[\"CompositeTypes\"]\n    | { schema: keyof DatabaseWithoutInternals },\n  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {\n    schema: keyof DatabaseWithoutInternals\n  }\n    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions[\"schema\"]][\"CompositeTypes\"]\n    : never = never,\n> = PublicCompositeTypeNameOrOptions extends {\n  schema: keyof DatabaseWithoutInternals\n}\n  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions[\"schema\"]][\"CompositeTypes\"][CompositeTypeName]\n  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema[\"CompositeTypes\"]\n    ? DefaultSchema[\"CompositeTypes\"][PublicCompositeTypeNameOrOptions]\n    : never\n\nexport const Constants = {\n  public: {\n    Enums: {\n      operational_status: [\"operational\", \"maintenance\", \"stopped\"],\n      user_role: [\"requester\", \"technician\", \"leader\", \"admin\"],\n      wo_status: [\n        \"open\",\n        \"in_progress\",\n        \"paused\",\n        \"waiting_approval\",\n        \"closed\",\n      ],\n      wo_type: [\n        \"improvement\",\n        \"preventive\",\n        \"predictive\",\n        \"corrective\",\n        \"setup\",\n      ],\n    },\n  },\n} as const\n"}
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "14.5"
+  }
+  public: {
+    Tables: {
+      departments: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      inventory_transactions: {
+        Row: {
+          created_at: string
+          id: string
+          machine_id: string | null
+          operation_date: string
+          quantity: number
+          spare_part_id: string
+          transaction_type: Database["public"]["Enums"]["inventory_transaction_type"]
+          user_id: string | null
+          work_order_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          machine_id?: string | null
+          operation_date?: string
+          quantity: number
+          spare_part_id: string
+          transaction_type: Database["public"]["Enums"]["inventory_transaction_type"]
+          user_id?: string | null
+          work_order_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          machine_id?: string | null
+          operation_date?: string
+          quantity?: number
+          spare_part_id?: string
+          transaction_type?: Database["public"]["Enums"]["inventory_transaction_type"]
+          user_id?: string | null
+          work_order_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_transactions_machine_id_fkey"
+            columns: ["machine_id"]
+            isOneToOne: false
+            referencedRelation: "machines"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_transactions_spare_part_id_fkey"
+            columns: ["spare_part_id"]
+            isOneToOne: false
+            referencedRelation: "spare_parts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_transactions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_transactions_work_order_id_fkey"
+            columns: ["work_order_id"]
+            isOneToOne: false
+            referencedRelation: "work_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      machines: {
+        Row: {
+          created_at: string
+          department_id: string | null
+          id: string
+          manual_pdf_url: string | null
+          name: string
+          photo_url: string | null
+          status: Database["public"]["Enums"]["operational_status"]
+        }
+        Insert: {
+          created_at?: string
+          department_id?: string | null
+          id?: string
+          manual_pdf_url?: string | null
+          name: string
+          photo_url?: string | null
+          status?: Database["public"]["Enums"]["operational_status"]
+        }
+        Update: {
+          created_at?: string
+          department_id?: string | null
+          id?: string
+          manual_pdf_url?: string | null
+          name?: string
+          photo_url?: string | null
+          status?: Database["public"]["Enums"]["operational_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "machines_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          deleted_at: string | null
+          department_id: string | null
+          email: string | null
+          full_name: string
+          id: string
+          phone: string | null
+          registration_number: string | null
+          role: Database["public"]["Enums"]["user_role"]
+          shift_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          department_id?: string | null
+          email?: string | null
+          full_name: string
+          id: string
+          phone?: string | null
+          registration_number?: string | null
+          role?: Database["public"]["Enums"]["user_role"]
+          shift_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          department_id?: string | null
+          email?: string | null
+          full_name?: string
+          id?: string
+          phone?: string | null
+          registration_number?: string | null
+          role?: Database["public"]["Enums"]["user_role"]
+          shift_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profiles_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "profiles_shift_id_fkey"
+            columns: ["shift_id"]
+            isOneToOne: false
+            referencedRelation: "shifts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      shifts: {
+        Row: {
+          created_at: string
+          crosses_midnight: boolean | null
+          end_time: string
+          id: string
+          name: string
+          start_time: string
+        }
+        Insert: {
+          created_at?: string
+          crosses_midnight?: boolean | null
+          end_time: string
+          id?: string
+          name: string
+          start_time: string
+        }
+        Update: {
+          created_at?: string
+          crosses_midnight?: boolean | null
+          end_time?: string
+          id?: string
+          name?: string
+          start_time?: string
+        }
+        Relationships: []
+      }
+      spare_parts: {
+        Row: {
+          category: string | null
+          created_at: string
+          current_quantity: number
+          id: string
+          location: string | null
+          max_stock: number
+          min_stock: number
+          name: string
+          part_number: string
+          price: number
+          updated_at: string
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          current_quantity?: number
+          id?: string
+          location?: string | null
+          max_stock?: number
+          min_stock?: number
+          name: string
+          part_number: string
+          price?: number
+          updated_at?: string
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          current_quantity?: number
+          id?: string
+          location?: string | null
+          max_stock?: number
+          min_stock?: number
+          name?: string
+          part_number?: string
+          price?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      subcomponents: {
+        Row: {
+          created_at: string
+          id: string
+          machine_id: string | null
+          name: string
+          photo_url: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          machine_id?: string | null
+          name: string
+          photo_url?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          machine_id?: string | null
+          name?: string
+          photo_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subcomponents_machine_id_fkey"
+            columns: ["machine_id"]
+            isOneToOne: false
+            referencedRelation: "machines"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      work_order_events: {
+        Row: {
+          id: string
+          justification: string | null
+          new_status: Database["public"]["Enums"]["wo_status"]
+          previous_status: Database["public"]["Enums"]["wo_status"] | null
+          technician_id: string | null
+          timestamp: string
+          work_order_id: string | null
+        }
+        Insert: {
+          id?: string
+          justification?: string | null
+          new_status: Database["public"]["Enums"]["wo_status"]
+          previous_status?: Database["public"]["Enums"]["wo_status"] | null
+          technician_id?: string | null
+          timestamp?: string
+          work_order_id?: string | null
+        }
+        Update: {
+          id?: string
+          justification?: string | null
+          new_status?: Database["public"]["Enums"]["wo_status"]
+          previous_status?: Database["public"]["Enums"]["wo_status"] | null
+          technician_id?: string | null
+          timestamp?: string
+          work_order_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "work_order_events_technician_id_fkey"
+            columns: ["technician_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "work_order_events_work_order_id_fkey"
+            columns: ["work_order_id"]
+            isOneToOne: false
+            referencedRelation: "work_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      work_order_technicians: {
+        Row: {
+          assigned_at: string
+          technician_id: string
+          work_order_id: string
+        }
+        Insert: {
+          assigned_at?: string
+          technician_id: string
+          work_order_id: string
+        }
+        Update: {
+          assigned_at?: string
+          technician_id?: string
+          work_order_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "work_order_technicians_technician_id_fkey"
+            columns: ["technician_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "work_order_technicians_work_order_id_fkey"
+            columns: ["work_order_id"]
+            isOneToOne: false
+            referencedRelation: "work_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      work_orders: {
+        Row: {
+          created_at: string
+          description: string | null
+          execution_date: string | null
+          id: string
+          machine_id: string | null
+          requester_id: string | null
+          status: Database["public"]["Enums"]["wo_status"]
+          title: string
+          type: Database["public"]["Enums"]["wo_type"]
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          execution_date?: string | null
+          id?: string
+          machine_id?: string | null
+          requester_id?: string | null
+          status?: Database["public"]["Enums"]["wo_status"]
+          title: string
+          type: Database["public"]["Enums"]["wo_type"]
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          execution_date?: string | null
+          id?: string
+          machine_id?: string | null
+          requester_id?: string | null
+          status?: Database["public"]["Enums"]["wo_status"]
+          title?: string
+          type?: Database["public"]["Enums"]["wo_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "work_orders_machine_id_fkey"
+            columns: ["machine_id"]
+            isOneToOne: false
+            referencedRelation: "machines"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "work_orders_requester_id_fkey"
+            columns: ["requester_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      get_my_role: {
+        Args: never
+        Returns: Database["public"]["Enums"]["user_role"]
+      }
+    }
+    Enums: {
+      inventory_transaction_type: "in" | "out"
+      operational_status: "operational" | "maintenance" | "stopped"
+      user_role: "requester" | "technician" | "leader" | "admin"
+      wo_status:
+        | "open"
+        | "in_progress"
+        | "paused"
+        | "waiting_approval"
+        | "closed"
+      wo_type:
+        | "improvement"
+        | "preventive"
+        | "predictive"
+        | "corrective"
+        | "setup"
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  public: {
+    Enums: {
+      inventory_transaction_type: ["in", "out"],
+      operational_status: ["operational", "maintenance", "stopped"],
+      user_role: ["requester", "technician", "leader", "admin"],
+      wo_status: [
+        "open",
+        "in_progress",
+        "paused",
+        "waiting_approval",
+        "closed",
+      ],
+      wo_type: [
+        "improvement",
+        "preventive",
+        "predictive",
+        "corrective",
+        "setup",
+      ],
+    },
+  },
+} as const
+

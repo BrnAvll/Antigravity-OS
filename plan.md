@@ -2,18 +2,21 @@
 
 ## Fases do Projeto (Framework BLAST)
 
-### Fase 1: Blueprint [EM ANDAMENTO]
+### Fase 1: Blueprint [CONCLUÍDO]
 - [x] O Piloto assume o Master Prompt (North Star, Integrações, Source of Truth, Intertravamentos).
 - [x] Criar arquivos de constituição física (`plan.md`, `findings.md`, `gemini.md`).
 - [x] Apresentar o resumo executivo das entidades relacionais de banco de dados.
-- [ ] Aguardar comando para transição à Fase 2 (Link) e 3 (Architect).
+- [x] Aguardar comando para transição à Fase 2 (Link) e 3 (Architect).
 
-### Fase 2: Link [PENDENTE]
+### Fase 2: Link [EM ANDAMENTO]
+- [x] Configuração do servidor Supabase MCP.
+- [x] Configuração do servidor NotebookLM MCP.
 - [ ] Setup e Integração Auth (Supabase).
 - [ ] Setup Storage de Arquivos (Fotos, PDFs).
 - [ ] Validação de Conexões e Estruturas de Chaves.
 
-### Fase 3: Architect [PENDENTE]
+### Fase 3: Architect [EM ANDAMENTO]
+- [x] Estruturação do diretório de customSkills (/skills) e do agregador de context.
 - [ ] Design das tabelas no banco de dados (SQL Schemas).
 - [ ] Modelagem do RLS (Row Level Security) para o Filtro de Visibilidade.
 - [ ] Implementação de Triggers e Functions (Alertas 30 min, Bloqueio de Concorrência, Transação Estoque).
