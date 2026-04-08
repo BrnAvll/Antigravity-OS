@@ -8,7 +8,7 @@ import { logout } from "@/app/login/actions";
 
 const navigation = [
   { name: "Painel Geral", href: "/dashboard", icon: LayoutDashboard },
-  { name: "Ordens de Serviço", href: "/os", icon: Wrench },
+  { name: "Ordens de Serviço", href: "/ordens-servico", icon: Wrench },
   { name: "Peças & Estoque", href: "/inventory", icon: Package },
   { name: "Equipamentos", href: "/machines", icon: Settings },
   { name: "Equipe", href: "/team", icon: Users },
