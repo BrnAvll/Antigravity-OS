@@ -1,46 +1,46 @@
 {
   "node": {
-    "204da30e09e96eaabeb01cc61c0fcc8102ba68f3": {
+    "aae6be81826569152cc79d60feb44519f8413515": {
       "workers": {
-        "app/(dashboard)/dashboard/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5Cantigravity%5C%5Cscratch%5C%5Cos-management%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Cactions%5C%5Cwork-orders.ts%22%2C%5B%22createWorkOrderAction%22%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5Cantigravity%5C%5Cscratch%5C%5Cos-management%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!"
+        "app/(dashboard)/dashboard/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Cactions%5C%5Cwork-orders.ts%22%2C%5B%22createWorkOrderAction%22%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!"
       },
       "layer": {
         "app/(dashboard)/dashboard/page": "action-browser"
       }
     },
-    "8db490c7c08c776fb519fd041e4d4880bc001754": {
+    "543d803cf30788620921b49f0c8eb403ea0e5b7a": {
       "workers": {
-        "app/(dashboard)/dashboard/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5Cantigravity%5C%5Cscratch%5C%5Cos-management%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Cactions%5C%5Cwork-orders.ts%22%2C%5B%22createWorkOrderAction%22%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5Cantigravity%5C%5Cscratch%5C%5Cos-management%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!",
-        "app/(dashboard)/ordens-servico/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5Cantigravity%5C%5Cscratch%5C%5Cos-management%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!",
-        "app/(dashboard)/team/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5Cantigravity%5C%5Cscratch%5C%5Cos-management%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!",
-        "app/(dashboard)/inventory/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5Cantigravity%5C%5Cscratch%5C%5Cos-management%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!",
-        "app/(dashboard)/machines/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5Cantigravity%5C%5Cscratch%5C%5Cos-management%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!"
+        "app/(dashboard)/dashboard/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Cactions%5C%5Cwork-orders.ts%22%2C%5B%22createWorkOrderAction%22%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!",
+        "app/(dashboard)/ordens-servico/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!",
+        "app/(dashboard)/inventory/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!",
+        "app/(dashboard)/machines/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!",
+        "app/(dashboard)/team/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!"
       },
       "layer": {
         "app/(dashboard)/dashboard/page": "action-browser",
         "app/(dashboard)/ordens-servico/page": "action-browser",
-        "app/(dashboard)/team/page": "action-browser",
         "app/(dashboard)/inventory/page": "action-browser",
-        "app/(dashboard)/machines/page": "action-browser"
+        "app/(dashboard)/machines/page": "action-browser",
+        "app/(dashboard)/team/page": "action-browser"
       }
     },
-    "9dcbf9405e90ef44ab35d5f917ad83e163b329ee": {
+    "f386aa2f93915450f468f566616f02090f08f8ae": {
       "workers": {
-        "app/(dashboard)/dashboard/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5Cantigravity%5C%5Cscratch%5C%5Cos-management%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Cactions%5C%5Cwork-orders.ts%22%2C%5B%22createWorkOrderAction%22%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5Cantigravity%5C%5Cscratch%5C%5Cos-management%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!",
-        "app/(dashboard)/ordens-servico/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5Cantigravity%5C%5Cscratch%5C%5Cos-management%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!",
-        "app/(dashboard)/team/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5Cantigravity%5C%5Cscratch%5C%5Cos-management%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!",
-        "app/(dashboard)/inventory/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5Cantigravity%5C%5Cscratch%5C%5Cos-management%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!",
-        "app/(dashboard)/machines/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5Cantigravity%5C%5Cscratch%5C%5Cos-management%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!"
+        "app/(dashboard)/dashboard/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Cactions%5C%5Cwork-orders.ts%22%2C%5B%22createWorkOrderAction%22%5D%5D%2C%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!",
+        "app/(dashboard)/ordens-servico/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!",
+        "app/(dashboard)/inventory/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!",
+        "app/(dashboard)/machines/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!",
+        "app/(dashboard)/team/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22C%3A%5C%5CUsers%5C%5Cbruno%5C%5C.gemini%5C%5CAntigravity-OS%5C%5Csrc%5C%5Capp%5C%5Clogin%5C%5Cactions.ts%22%2C%5B%22logout%22%2C%22login%22%5D%5D%5D&__client_imported__=true!"
       },
       "layer": {
         "app/(dashboard)/dashboard/page": "action-browser",
         "app/(dashboard)/ordens-servico/page": "action-browser",
-        "app/(dashboard)/team/page": "action-browser",
         "app/(dashboard)/inventory/page": "action-browser",
-        "app/(dashboard)/machines/page": "action-browser"
+        "app/(dashboard)/machines/page": "action-browser",
+        "app/(dashboard)/team/page": "action-browser"
       }
     }
   },
   "edge": {},
-  "encryptionKey": "BpZ8DRwKToY31iVpKf8r3/rTr4cZqYv3mjWGughPupc="
+  "encryptionKey": "jS3G2XBAES8ErrGc5e0RuKACz/RvOgPQI2QUwi9Jrvg="
 }
