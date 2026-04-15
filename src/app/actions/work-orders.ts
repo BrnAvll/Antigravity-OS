@@ -34,3 +34,66 @@ export async function createWorkOrderAction(data: {
 
   return { error };
 }
+
+export async function updateOrderStatus(id: string, newStatus: string) {
+  const supabase = createClient();
+
+  const { error } = await supabase
+    .from("work_orders")
+    .update({ status: newStatus })
+    .eq("id", id);
+
+  if (!error) {
+    revalidatePath("/dashboard");
+    revalidatePath("/dashboard/ordens-servico");
+  }
+
+  return { error: error?.message || null };
+}
+export async function pauseOrder(id: string, reason: string) {
+  const supabase = createClient();
+
+  const { error } = await supabase
+    .from("work_orders")
+    .update({ status: "paused", pause_reason: reason })
+    .eq("id", id);
+
+  if (!error) {
+    revalidatePath("/dashboard");
+    revalidatePath("/dashboard/ordens-servico");
+  }
+
+  return { error: error?.message || null };
+}
+
+export async function resumeOrder(id: string) {
+  const supabase = createClient();
+
+  const { error } = await supabase
+    .from("work_orders")
+    .update({ status: "in_progress", pause_reason: null })
+    .eq("id", id);
+
+  if (!error) {
+    revalidatePath("/dashboard");
+    revalidatePath("/dashboard/ordens-servico");
+  }
+
+  return { error: error?.message || null };
+}
+
+export async function closeOrder(id: string, notes: string) {
+  const supabase = createClient();
+
+  const { error } = await supabase
+    .from("work_orders")
+    .update({ status: "closed", resolution_notes: notes })
+    .eq("id", id);
+
+  if (!error) {
+    revalidatePath("/dashboard");
+    revalidatePath("/dashboard/ordens-servico");
+  }
+
+  return { error: error?.message || null };
+}

@@ -382,6 +382,7 @@ export type Database = {
           id: string
           machine_id: string | null
           requester_id: string | null
+          resolution_notes: string | null
           status: Database["public"]["Enums"]["wo_status"]
           title: string
           type: Database["public"]["Enums"]["wo_type"]

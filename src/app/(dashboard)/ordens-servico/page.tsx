@@ -12,6 +12,7 @@ export default async function OrdensServicoPage() {
       machines ( name ),
       profiles:requester_id ( full_name )
     `)
+    .neq("status", "closed")
     .order("created_at", { ascending: false });
 
   if (error) {

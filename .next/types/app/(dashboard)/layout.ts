@@ -1,4 +1,4 @@
-// File: C:\Users\bruno\.gemini\Antigravity-OS\src\app\(dashboard)\layout.tsx
+// File: C:\Users\bruno\.gemini\antigravity\Antigravity-OS\src\app\(dashboard)\layout.tsx
 import * as entry from '../../../../src/app/(dashboard)/layout.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
